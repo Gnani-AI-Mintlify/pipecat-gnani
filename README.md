@@ -220,7 +220,7 @@ tts = GnaniTTSService(
 | STT | `prisma-v2.5` (default) | Languages: the 10 listed below. Formats: `verbatim`, `transcribe`. |
 | STT | `prisma-v3.0` | Adds `indic-auto` language detection, language candidates, extra formats (`codemix`, `transliterate`) and context hints. Set `model="prisma-v3.0"`. |
 | TTS | `timbre-v2.5` (default) | 42 voices. |
-| TTS | `timbre-v3.0` | 13 voices. Set `model="timbre-v3.0"` and pick a v3.0 voice (a voice must belong to the chosen model). |
+| TTS | `timbre-v3.0` | 34 voices. Set `model="timbre-v3.0"` and pick a v3.0 voice (a voice must belong to the chosen model). |
 
 `timbre-v2.0` has been retired and is rejected.
 
@@ -272,7 +272,7 @@ Each `TranscriptionFrame.language` carries the language the API detected (fallin
 | `voice` | `Pranav` on v2.5, `Avinash` on v3.0 | Voice name. Must belong to the selected model. Switching `model` at runtime without a `voice` moves to the new model's default voice. |
 | `model` | `timbre-v2.5` | `timbre-v2.5` or `timbre-v3.0`. |
 | `language` | none | `"auto"`, a locale such as `"hi-IN"`, or a `Language`. Works on both models. |
-| `speed` | server default (1.0) | Speaking rate, `0.85` to `1.15`. Can be changed at runtime. |
+| `speed` | server default (1.0) | Speaking rate: `0.85` to `1.15` on `timbre-v2.5`, `0.8` to `1.2` on `timbre-v3.0` (supported speeds `0.8`, `1.0` and `1.2`). Can be changed at runtime. |
 | `sample_rate` (constructor) | from the pipeline | `8000`, `16000`, `22050`, `24000`, `44100` or `48000`. If the pipeline asks for another rate, the service warns and uses 16 kHz. |
 
 Audio is always 16-bit PCM, which is what Pipecat plays. The `encoding` and `container` settings only accept `linear_pcm` and `wav` / `raw`; other formats (mp3, ogg, mulaw, alaw) raise `ValueError`. Telephony transports convert to mulaw/alaw themselves.
@@ -330,7 +330,7 @@ For the full list of supported languages, see [TTS — Supported Languages](http
 The full catalog, with gender and style, is in the [official voice list](https://docs.gnani.ai/api/TTS/available-voices). Every voice belongs to one model:
 
 - **`timbre-v2.5`**: 42 voices, for example `Pranav` (default), `Kaveri`, `Nalini`, `Asmita`, `Deepak`.
-- **`timbre-v3.0`**: 13 voices: `Avinash`, `Chetana`, `Devansh`, `Harshad`, `Kalpana`, `Lakshmi`, `Prakash`, `Riyaa`, `Shivani`, `Shubham`, `Tarika`, `Vasudha`, `Yashraj`.
+- **`timbre-v3.0`**: 34 voices, each speaking all ten languages: `Anitasingh`, `Arko`, `Avinash`, `Chetana`, `Devansh`, `Harshad`, `Kalpana`, `Lakshmi`, `Lakshmidevi`, `Mahendra`, `Manjunath`, `Neelam`, `Nitin`, `Prakash`, `Priyasharm`, `Rahulmehta`, `Rajeev`, `Rajni`, `Rakesh`, `Rekha`, `Riyaa`, `Santosh`, `Shivani`, `Shruthi`, `Shubham`, `Sneha`, `Sohini`, `Sunaina`, `Swathi`, `Tarika`, `Vasudha`, `Vikramdasu`, `Vinod`, `Yashraj`.
 
 The lists are available in code as `pipecat_gnani.TIMBRE_V25_VOICES` and `pipecat_gnani.TIMBRE_V30_VOICES`.
 
