@@ -7,7 +7,7 @@ Services:
 - GnaniTTSService — WebSocket streaming synthesis with interruption handling
 
 Models: timbre-v2.5 (default, 42 voices, default voice Pranav) and timbre-v3.0
-(13 voices, default voice Avinash).
+(34 voices, default voice Avinash).
 See https://docs.gnani.ai/api/TTS/tts-sse#available-voices
 
 API docs: https://docs.gnani.ai/api/TTS/tts-inference
@@ -352,7 +352,9 @@ class GnaniHttpTTSSettings(TTSSettings):
     ``timbre-v2.5`` and ``timbre-v3.0``.
 
     Parameters:
-        speed: Speaking rate, 0.85 to 1.15 (1.0 is normal). Server default when unset.
+        speed: Speaking rate. ``timbre-v2.5``: 0.85 to 1.15 (1.0 is normal).
+            ``timbre-v3.0``: 0.8 to 1.2 (supported speeds 0.8, 1.0 and 1.2). Server
+            default when unset.
         encoding: Audio encoding. Only ``linear_pcm`` (the default) is supported.
         container: ``wav`` (default) or ``raw``. The plugin strips it before emitting audio.
         sample_width: Deprecated and ignored (output is always 16-bit PCM).

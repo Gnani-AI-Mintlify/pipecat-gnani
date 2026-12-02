@@ -79,9 +79,9 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments):
 
     # WebSocket TTS — lowest latency, supports interruption.
     # timbre-v2.5 (default): 42 voices, e.g. Pranav, Nalini
-    # timbre-v3.0: 13 voices — set model and voice in Settings, e.g.:
+    # timbre-v3.0: 34 voices — set model and voice in Settings, e.g.:
     #   settings=GnaniTTSService.Settings(voice="Shivani", model="timbre-v3.0", language="hi-IN")
-    # Optional: speed=1.1 (0.85 to 1.15; 1.0 is normal).
+    # Optional: speed=1.1 (timbre-v2.5: 0.85 to 1.15; timbre-v3.0: 0.8 to 1.2).
     tts = GnaniTTSService(
         api_key=gnani_api_key,
         sample_rate=16000,

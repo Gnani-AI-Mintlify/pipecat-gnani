@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-02
+
+### Changed
+
+- **Requires `gnani-vachana` 0.10.0 or newer** (was 0.9.0). The 34 `timbre-v3.0` voices and the `timbre-v3.0` speed range of 0.8 to 1.2 come from the SDK, so an older SDK rejected both.
+
+### Fixed
+
+- **Documentation said `timbre-v3.0` has 13 voices and that `speed` is 0.85 to 1.15 for every model.** The README, the module and `speed` docstrings and the example now say 34 voices, 0.85 to 1.15 on `timbre-v2.5` and 0.8 to 1.2 on `timbre-v3.0`. No behaviour changes: the plugin already validated through the SDK.
+
+## [0.6.1] - 2026-11-19
+
 ### Fixed
 
 - **`GnaniTTSService` (WebSocket TTS) spoke only the first sentence of a multi-sentence reply** (regression in 0.6.0, on every supported Pipecat version). Pipecat puts every sentence of a turn in one audio context, and that context was closed as soon as the first sentence finished, so the audio of later sentences was discarded, while their text was still added to the conversation as spoken. Each sentence's audio now goes to the context of the turn it belongs to, and the context is closed after its last sentence. Fixed on the same path:
